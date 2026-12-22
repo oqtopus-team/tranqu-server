@@ -89,8 +89,6 @@ lint.ignore = [
   "D203",
   "D213",
   "ISC001",
-  "PLW0717", # too-many-statements-in-try-clause (preview)
-  "RUF105",  # noqa-comments (preview): keep using `noqa` comments
 ]
 
 [tool.ruff.lint.per-file-ignores]
