@@ -32,10 +32,10 @@ class TranspilerServiceImpl(tranqu_pb2_grpc.TranspilerServiceServicer):
     def __init__(self) -> None:
         self._tranqu = Tranqu()
 
-    def Transpile(  # noqa: N802
+    def Transpile(  # ruff: ignore[non-lowercase-function-name]
         self,
         request: tranqu_pb2.TranspileRequest,  # type: ignore[name-defined]
-        context: grpc.ServicerContext,  # noqa: ARG002
+        context: grpc.ServicerContext,  # ruff: ignore[unused-method-parameter]
     ) -> tranqu_pb2.TranspileResponse:  # type: ignore[name-defined]
         """Handle a gRPC request to transpile a quantum program.
 
@@ -67,7 +67,7 @@ class TranspilerServiceImpl(tranqu_pb2_grpc.TranspilerServiceServicer):
                 "tranqu_server.device_lib": request.device_lib or "",
             },
         ) as span:
-            try:
+            try:  # ruff: ignore[too-many-statements-in-try-clause]
                 start_time = time.perf_counter()
                 request_id = request.request_id
                 logger.info("Transpile is started.", extra={"request_id": request_id})

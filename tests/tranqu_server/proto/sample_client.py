@@ -25,14 +25,14 @@ with grpc.insecure_channel("localhost:50051") as channel:
         program_lib="openqasm3",
         transpiler_lib="qiskit",
         transpiler_options=json.dumps(options),
-        # device="example_device",  # noqa: ERA001
-        # device_lib=json.dumps({"optimization_level": 2}),  # noqa: ERA001
+        # device="example_device",  # ruff: ignore[commented-out-code]
+        # device_lib=json.dumps({"optimization_level": 2}),  # ruff: ignore[commented-out-code]
     )
     response = stub.Transpile(request)
 
     # show response
-    print("Response from server:")  # noqa: T201
-    print(f"  {response.status=}")  # noqa: T201
-    print(f"  {response.transpiled_program=}")  # noqa: T201
-    print(f"  {response.stats=}")  # noqa: T201
-    print(f"  {response.virtual_physical_mapping=}")  # noqa: T201
+    print("Response from server:")  # ruff: ignore[print]
+    print(f"  {response.status=}")  # ruff: ignore[print]
+    print(f"  {response.transpiled_program=}")  # ruff: ignore[print]
+    print(f"  {response.stats=}")  # ruff: ignore[print]
+    print(f"  {response.virtual_physical_mapping=}")  # ruff: ignore[print]

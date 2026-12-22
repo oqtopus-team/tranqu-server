@@ -117,11 +117,11 @@ class TestTranspilerServiceImpl:
             == """OPENQASM 3.0;
 include "stdgates.inc";
 bit[2] c;
-rz(pi/2) $0;
-sx $0;
-rz(pi/2) $0;
-cx $0, $1;
-c[0] = measure $0;
+rz(pi/2) $3;
+sx $3;
+rz(pi/2) $3;
+cx $3, $1;
+c[0] = measure $3;
 c[1] = measure $1;
 """
         )
@@ -129,15 +129,15 @@ c[1] = measure $1;
         assert actual_stats == {
             "before": {
                 "n_qubits": 2,
-                "n_gates": 4,
-                "n_gates_1q": 3,
+                "n_gates": 2,
+                "n_gates_1q": 1,
                 "n_gates_2q": 1,
                 "depth": 3,
             },
             "after": {
                 "n_qubits": 4,
-                "n_gates": 6,
-                "n_gates_1q": 5,
+                "n_gates": 4,
+                "n_gates_1q": 3,
                 "n_gates_2q": 1,
                 "depth": 5,
             },
@@ -145,7 +145,7 @@ c[1] = measure $1;
         actual_vp_mapping = json.loads(actual.virtual_physical_mapping)
         assert actual_vp_mapping == {
             "qubit_mapping": {
-                "0": 0,
+                "0": 3,
                 "1": 1,
             },
             "bit_mapping": {
