@@ -31,7 +31,7 @@ dependencies = [
   "oqtopus-util>=1.0.1",
   "protobuf>=5.29.1",
   "python-json-logger>=3.2.1",
-  "tranqu>=1.0.0",
+  "tranqu>=1.2.0",
 ]
 
 [project.urls]
@@ -89,6 +89,8 @@ lint.ignore = [
   "D203",
   "D213",
   "ISC001",
+  "PLW0717", # too-many-statements-in-try-clause (preview)
+  "RUF105",  # noqa-comments (preview): keep using `noqa` comments
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -125,3 +127,8 @@ plugins.line-length.enabled = false            # MD013: Disable line length limi
 plugins.first-line-heading.enabled = false     # MD041: Allow files to start without a top-level heading
 plugins.code-block-style.enabled = false       # MD046: Disable code block style consistency
 plugins.reference-links-images.enabled = false # MD060: Allow inconsistent reference link styles
+
+[tool.uv]
+# ibm-platform-services <=0.55.2 is sdist-only and its setup.py imports
+# pkg_resources, which was removed in setuptools 81. Require a version with wheels.
+constraint-dependencies = ["ibm-platform-services>=0.55.3"]
